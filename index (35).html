@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>体験レッスン英語診断</title>
+<meta name="claude:search" content="医療現場で使う英語の診断。語彙・文法・聞き取りの15問に答え、ロールプレイで会話を練習する。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071b1f);--ink:light-dark(#102a2f,#e9f5f4);--lead:light-dark(#00616b,#0b4951);--soft:light-dark(#ffe3d8,#3a2720);--hot:light-dark(#c23f18,#ff9a78);--line:light-dark(#9db8ba,#45686c);--mute:light-dark(#48666a,#a9c3c4);--card:light-dark(#eef7f6,#0e2a2f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.25;margin:0 0 12px;font-weight:900}h1{font-size:clamp(32px,6vw,48px);line-height:1.12}h2{font-size:26px}h3{font-size:19px}p{margin:0 0 12px;max-width:62ch}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1000px;margin:auto}.lead{background:var(--lead);color:#fff}.soft{background:var(--soft)}
+button,textarea,input{font:inherit;color:inherit}
+button{min-height:46px;padding:9px 20px;border:2px solid var(--line);border-radius:10px;background:var(--bg);font-weight:700;cursor:pointer}
+button.go{background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#2a0f06)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}.lead :focus-visible{outline-color:#fff}
+textarea,input{width:100%;padding:11px 13px;border:2px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mute{color:var(--mute);font-size:14px}.en{font-size:20px;font-weight:700;line-height:1.5}
+.bar{height:14px;border-radius:7px;background:light-dark(#d5e4e4,#24464b);overflow:hidden}.bar i{display:block;height:100%;background:var(--hot)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<main id="student">
+<section id="start">
+<style>
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}.hero svg{width:100%;height:auto;display:block}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.steps b{display:block;font-size:19px}@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band lead"><div class="in hero"><div>
+<h1>体験レッスン<br>英語診断</h1>
+<p>患者さんとの会話で使う英語を、15問で確認します。10分ほどで終わります。</p>
+<p>点数をつけるためではなく、これからの練習の順番を決めるためのものです。迷ったら「わからない」を選んでください。</p>
+<div class="row"><button class="go" id="begin">診断を始める</button><button id="resume" hidden style="color:var(--ink)">前回の続きから</button></div>
+</div>
+<svg viewBox="0 0 440 330" role="img" aria-label="画面越しに英語で話す患者さんと担当者のイラスト">
+<ellipse cx="220" cy="312" rx="190" ry="12" fill="#00444c"/>
+<rect x="30" y="30" width="380" height="248" rx="18" fill="#0c2b30"/><rect x="42" y="42" width="356" height="224" rx="9" fill="#ffe3d8"/>
+<path d="M220 42h169a9 9 0 0 1 9 9v206a9 9 0 0 1-9 9H220z" fill="#bfe3e0"/>
+<path d="M190 278h60l10 28h-80z" fill="#0c2b30"/>
+<path d="M66 266c0-46 24-66 62-66s62 20 62 66z" fill="#c23f18"/><rect x="115" y="180" width="26" height="32" rx="12" fill="#d99b78"/><circle cx="128" cy="158" r="32" fill="#efb592"/><path d="M95 158c-4-38 20-46 36-44 24 1 34 18 30 42-8-4-14-12-18-20-12 12-30 14-48 22z" fill="#5b3a2c"/>
+<path d="M248 266c0-46 24-66 62-66s62 20 62 66z" fill="#fff"/><path d="M296 200l14 26 14-26 8 3-22 44-22-44z" fill="#00616b"/><rect x="297" y="180" width="26" height="32" rx="12" fill="#d9a583"/><path d="M272 190c-8-60 14-76 38-76s46 16 38 76z" fill="#23282b"/><circle cx="310" cy="158" r="29" fill="#f3c6a5"/><path d="M280 152c4-26 18-32 30-32s27 6 30 32c-16-2-28-8-34-16-6 8-14 14-26 16z" fill="#23282b"/>
+<g fill="#23282b"><circle cx="117" cy="162" r="3"/><circle cx="139" cy="162" r="3"/><circle cx="300" cy="162" r="3"/><circle cx="321" cy="162" r="3"/></g>
+<path d="M119 174q9 7 18 0M302 174q9 7 18 0" fill="none" stroke="#23282b" stroke-width="3" stroke-linecap="round"/>
+<path d="M58 54h128a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8h-46l-10 10-4-10H58a8 8 0 0 1-8-8V62a8 8 0 0 1 8-8z" fill="#fff"/><text x="122" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#102a2f">My hands feel numb.</text>
+<path d="M246 54h136a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8h-62l-6 10-10-10h-58a8 8 0 0 1-8-8V62a8 8 0 0 1 8-8z" fill="#00616b"/><text x="314" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">When did it start?</text>
+</svg></div></div>
+<div class="band"><div class="in steps"><div><b>語彙 5問</b>患者さんに伝わる、やさしい言い方</div><div><b>文法 5問</b>質問や説明でよく使う形</div><div><b>聞き取り 5問</b>音声が流れます。2回聞いて構いません</div></div></div>
+</section>
+
+<section id="quiz" hidden>
+<style>
+.opts{display:grid;gap:10px;margin:20px 0}.opts button{text-align:left;padding:13px 16px;font-weight:400;font-size:17px}.opts button[aria-pressed=true]{background:var(--lead);border-color:var(--lead);color:#fff;font-weight:700}
+.bl{white-space:nowrap}.bl i{display:inline-block;width:2.6em;height:.5em;margin:0 .16em;vertical-align:-.12em;background:var(--hot);-webkit-mask:var(--w) 0 50%/14px 8px repeat-x;mask:var(--w) 0 50%/14px 8px repeat-x;--w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M0 4Q3.5 0 7 4T14 4' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E")}
+.top{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin-bottom:8px}#quiz .in{max-width:720px}#quiz .bar{margin-bottom:28px}
+</style>
+<div class="band"><div class="in"><div class="top"><span id="qsec"></span><span id="qnum"></span></div><div class="bar"><i id="qbar"></i></div>
+<div id="qbody" aria-live="polite"></div><div class="opts" id="qopts"></div>
+<div class="row"><button id="prev">戻る</button><button class="go" id="next">次へ</button></div></div></div>
+</section>
+
+<section id="result" hidden>
+<style>
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.score strong{font-size:38px;line-height:1.1;display:block}.score .bar{background:#ffffff40}.score .bar i{background:#ffc2ab}
+.code{font:700 clamp(19px,5vw,28px)/1.3 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.rev{border-top:1px solid var(--line);padding:16px 0}.rev p{margin:0 0 4px}.ng{color:var(--hot);font-weight:700}.ok{font-weight:700}
+@media(max-width:480px){.score{gap:12px}.score strong{font-size:28px}}
+</style>
+<div class="band lead"><div class="in"><h1>おつかれさまでした</h1><div class="score" id="sscore"></div></div></div>
+<div class="band soft"><div class="in"><h2>このコードを先生に送ってください</h2><p class="code" id="code"></p><div class="row"><button class="go" id="copycode">コードをコピー</button><span id="copied" role="status"></span></div><p class="mute" style="margin-top:12px">Zoomのチャットに貼り付けてください。コードに入っているのは回答だけです。</p></div></div>
+<div class="band"><div class="in"><h2>ロールプレイ</h2><p>先生が相手役です。まずヒントを見ずに試し、詰まったら開いてください。文が短くても、伝われば大丈夫です。</p><div id="cards"></div></div></div>
+<div class="band"><div class="in"><details><summary><b>答えと解説を見る</b></summary><div id="review"></div></details><p style="margin-top:24px"><button id="again">最初からやり直す</button></p></div></div>
+</section>
+<style>
+.scene{background:var(--card);border-radius:14px;padding:20px;margin-bottom:16px}.scene ul{margin:0 0 12px;padding-left:1.3em}summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:700}
+.scene details{border-top:1px solid var(--line)}.info{background:var(--soft);padding:10px 14px;border-radius:8px}.turn{display:flex;gap:14px;align-items:flex-start;padding:12px 0}.turn button{flex:none;padding:9px 14px}.turn p{margin:0 0 4px}.me{color:var(--hot);font-weight:700}
+.line{padding-left:1.4em}.line li{padding:10px 0}.line p{margin:0}.want{font-weight:700;color:var(--hot)}.done{margin-top:8px}.done button{font-size:14px;text-align:left}.done [aria-pressed=true]{background:var(--lead);border-color:var(--lead);color:#fff}details.scene>summary{font-size:19px}
+footer{padding:20px max(5vw,16px) 36px;text-align:center}footer a{color:var(--mute);display:inline-block;padding:10px}
+</style>
+
+</main>
+
+<main id="teacher" hidden>
+<style>
+.time{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}.clock{font-size:44px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.phase{display:grid;grid-template-columns:10fr 15fr 20fr 15fr;gap:4px;margin-top:20px}.phase div{background:#ffffff26;padding:9px 10px;font-size:14px;line-height:1.4;border-radius:6px}.phase .on{background:#ffe3d8;color:#102a2f;font-weight:700}
+@media(max-width:560px){.phase{grid-template-columns:1fr 1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.q li{margin-bottom:9px}.q small{display:block;color:var(--mute);font-size:14px}
+fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;padding:0;margin-bottom:6px}.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.lv button{font-size:14px;font-weight:400;line-height:1.4;padding:9px;text-align:left}.lv b{display:block;font-size:18px}.lv [aria-pressed=true]{background:var(--lead);border-color:var(--lead);color:#fff}
+@media(max-width:560px){.lv{grid-template-columns:1fr 1fr}}
+.say{border-top:1px solid var(--line);padding:10px 0}.say p{margin:0}.tb{margin:10px 0}.tb span{display:flex;justify-content:space-between;font-weight:700}
+</style>
+<div class="band lead"><div class="in"><h1 style="font-size:32px">先生用の画面</h1><div class="time"><span class="clock" id="clock">0:00</span><div class="row" style="color:var(--ink)"><button id="tgo">開始</button><button id="treset">0に戻す</button></div></div><div class="phase" id="phase"></div></div></div>
+
+<div class="band"><div class="in"><h2>最初の10分　会話で様子を見る</h2><p>答えの正しさより、文で話せるか、聞き返せるかを見ます。詰まったら日本語で助けて構いません。</p><ol class="q" id="warm"></ol></div></div>
+
+<div class="band soft"><div class="in"><h2>診断の結果</h2><label for="tcode">受講者から届いたコード</label><input id="tcode" autocomplete="off" placeholder="例：TL-012301230123012-0"><p id="tmsg" role="status" style="margin-top:8px"></p><div id="tres"></div>
+<details><summary>聞き取りの原稿（音声が出ないときに読む）</summary><ol class="q" id="scripts"></ol></details></div></div>
+
+<div class="band"><div class="in"><h2>ロールプレイの台本</h2><p>20分で3場面が目安です。時間がなければ場面1と3を優先し、場面4は余裕があるときに使います。太字の英語だけを読めば進みます。その下は、受講者にしてほしいことと返答の例です。返答は例と同じでなくて構いません。</p><div id="tcards"></div></div></div>
+
+<div class="band"><div class="in"><h2>話す力の評価</h2><div id="rub"></div><label for="note"><b>メモ</b>（言えなかった表現、よかった言い方など）</label><textarea id="note" rows="4"></textarea></div></div>
+
+<div class="band soft"><div class="in"><h2>結果の共有と目標</h2><p>診断と評価から下書きを作ります。15問と短い会話から見た目安なので、先生の判断で直してください。</p><div class="row" style="margin-bottom:12px"><button class="go" id="make">フィードバックを作る</button><button id="copyfb">コピー</button><span id="fbmsg" role="status"></span></div><label for="fb" class="mute">フィードバック文</label><textarea id="fb" rows="20"></textarea>
+<p style="margin-top:20px"><button id="clear">次の受講者のために消去</button> <span id="clrmsg" role="status"></span></p><p class="mute">入力内容はこの端末のブラウザーにだけ保存されます。患者さんの個人情報は入力しないでください。</p></div></div>
+<footer><a href="#start-page">受講者用の画面に戻る</a></footer>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SEC=['語彙','文法','聞き取り'];
+// 正解は常に o[0]。表示順は毎回混ぜる。s: 0語彙 1文法 2聞き取り
+const Q=[
+{s:0,j:'下線の語を、患者さんにわかりやすく言い換えると？',e:'This is a <u>progressive</u> condition.',o:['It gets worse over time.','It gets better very quickly.','It always stays the same.','It spreads to other people.'],x:'病気の説明での progressive は「進行性の」。前向きな意味に誤解されることもあるので、get worse over time と言い換えると確実です。'},
+{s:0,j:'「副作用」を英語で言うと？',e:'',o:['side effects','back effects','extra results','under effects'],x:'side effects は患者さんにもそのまま通じます。'},
+{s:0,j:'下線の語と同じ意味は？',e:'Many patients feel <u>fatigue</u>.',o:['being very tired','being very hungry','being very dizzy','being in pain'],x:'fatigue は強い疲れ。会話では feel very tired が自然です。'},
+{s:0,j:'患者さんの言葉の意味は？',e:'My fingers feel numb.',o:['指の感覚が鈍い','指がかゆい','指が腫れている','指が熱い'],x:'numb は「感覚がない、鈍い」。最後の b は発音しません。'},
+{s:0,j:'下線の意味は？',e:'Let’s make a <u>follow-up appointment</u>.',o:['経過を見るための次の予約','初めての予約','予約の取り消し','緊急の受診'],x:'follow-up は「その後の確認」。next visit と言っても伝わります。'},
+{s:1,j:'空所に入るのは？',e:'How long ____ this problem?',o:['have you had','do you have','are you having','did you had'],x:'過去から今まで続いていることは現在完了。How long have you had ...? は問診の基本の形です。'},
+{s:1,j:'空所に入るのは？',e:'A: When ____ the symptoms first start?<br>B: About two years ago.',o:['did','do','were','have'],x:'「2年前」という過去の一点を聞いているので did を使います。'},
+{s:1,j:'空所に入るのは？',e:'You ____ feel a little tired after the test, but not everyone does.',o:['may','must','cannot','need'],x:'may は「〜かもしれない」。全員ではないと続くので must は合いません。'},
+{s:1,j:'空所に入るのは？',e:'Please tell me ____.',o:['where it hurts most','where does it hurt','where is it hurting','where it does hurts'],x:'文の中に入った疑問文は、where + 主語 + 動詞の順になります。'},
+{s:1,j:'空所に入るのは？',e:'We will call you when your results ____.',o:['come back','will come','came back','coming back'],x:'「〜したら」の when の中では、未来のことも現在形で表します。results come back は「結果が出る」。'},
+{s:2,j:'患者さんが伝えたいことは？',a:'I’ve been having trouble walking, especially in the morning.',o:['特に朝、歩きにくい','朝の散歩が日課だ','朝は歩きやすい','朝、早く目が覚める'],x:'have trouble 〜ing は「〜するのに苦労する」。'},
+{s:2,j:'患者さんが頼んでいることは？',a:'Could you say that again more slowly, please?',o:['もう一度ゆっくり言ってほしい','もっと大きな声で言ってほしい','文字で書いてほしい','早く終わらせてほしい'],x:'ご自身が聞き取れないときにも、そのまま使えます。'},
+{s:2,j:'患者さんが聞きたいことは？',a:'Do I need to stop taking my medicine before the visit?',o:['受診前に薬をやめる必要があるか','受診のときに薬をもらえるか','薬を増やしてもよいか','薬の値段はいくらか'],x:'stop taking は「飲むのをやめる」。Do I need to ...? は必要かどうかの確認です。'},
+{s:2,j:'患者さんが伝えたいことは？',a:'My daughter will be joining the call, if that’s all right.',o:['娘も通話に参加したい','娘に電話してほしい','娘が代わりに受診する','娘は参加できない'],x:'if that’s all right は「よろしければ」。Of course. That’s fine. と返せます。'},
+{s:2,j:'今の状況は？',a:'I was supposed to send my records last week, but I haven’t yet.',o:['記録をまだ送っていない','記録を先週送った','記録が届いたか確認したい','記録は必要ないと言われた'],x:'was supposed to は「〜するはずだった」。最後の haven’t yet が決め手です。'}];
+for(const q of Q)if(q.s==1){const n=q.o[0].split(' ').length;q.j=`空所（${n}語）に入るのは？`;q.e=q.e.replace('____',`<span class="bl" role="img" aria-label="空所${n}語">${'<i></i>'.repeat(n)}</span>`)}
+const SC=[
+{t:'場面1　症状を聞く',d:'オンライン相談です。初めて話す患者さんから、症状を聞きます。',who:'Alex、58歳。落ち着いていて、聞かれたことに短く答える。',k:['あいさつをして名乗る','症状と、いつからかを聞く','聞いたことを短く繰り返して確認する'],
+m:[['Hello. Can you hear me OK?','聞こえると伝えて、名乗る','Yes, I can hear you well. Hello, I’m ... . Nice to meet you.'],['Nice to meet you, too. I’m Alex.','相談したいことを聞く','What would you like to talk about today?'],['My legs feel weak, and I sometimes fall.','受け止めて、いつからかを聞く','I’m sorry to hear that. When did it start?'],['About a year ago. It’s slowly getting worse.','生活で困ることを聞く','I see. How does it affect your daily life?'],['Stairs are the hardest part. I need to hold on to something.','聞いたことを繰り返して確認する','So, your legs are weak, and stairs are difficult. Is that right?'],['Yes, that’s right. Thank you for listening.','お礼を言って締める','Thank you for telling me. That helps a lot.']],
+e:'My legs are not strong. I fall sometimes.',x:['My hands feel numb, too.','Do you need to know anything else?']},
+{t:'場面2　来院の案内をする',d:'来日して受診する患者さんに、予約の内容を伝えます。',info:'2月16日（火）午前10時30分、所要約1時間。持ち物は診療記録と、飲んでいる薬の一覧。',who:'Maria、45歳。明るいが、日時は必ず聞き直して確かめる。',k:['日にちと時間を伝える','持ち物を2つ伝える','すぐに判断できないことは、確認して連絡すると伝える'],
+m:[['Hello. Could you tell me about my visit?','日にちと時間を伝える','Of course. Your appointment is on Tuesday, February 16, at 10:30 in the morning.'],['Sorry, could you say that again?','短く区切って言い直す','Sure. Tuesday, February 16. Ten thirty in the morning.'],['Thank you. How long will it take?','所要時間を伝える','It will take about an hour.'],['What should I bring with me?','持ち物を2つ伝える','Please bring your medical records and a list of your medicines.'],['My records are in Spanish. Is that OK?','確認して連絡すると伝える','Let me check. I’ll email you tomorrow.'],['Great. Thank you.','ほかに質問がないか確かめる','You’re welcome. Do you have any other questions?']],
+e:'What day is it? What time?',x:['Can my husband come with me?','What should I do if my flight is late?']},
+{t:'場面3　不安な患者さんの質問に応じる',d:'患者さんが、治療について不安そうに質問してきます。',who:'David、62歳。不安が強く、はっきりした答えを求める。',k:['気持ちを受け止める','約束できないことを、はっきり、やわらかく伝える','いつまでに連絡するかを伝える'],
+m:[['I’m really worried about my condition.','気持ちを受け止める','I understand how you feel. Thank you for telling me.'],['Will this treatment cure me?','結果は約束できないと伝える','That’s an important question. I’m sorry, but I can’t promise a result.'],['So, it may not work?','正直に、短く答える','That’s possible. Results are different for each person.'],['Are there any risks?','リスクがあり、事前に説明すると伝える','Yes, every treatment has some risks. We will explain them before you decide.'],['When can I get more information?','いつまでに連絡するかを伝える','Let me check, and I’ll get back to you by Friday.'],['OK. I feel a little better now.','いつでも聞いてよいと伝える','I’m glad to hear that. Please ask us anytime.']],
+e:'Will I get better?',x:['Another clinic said it works for everyone.','Can you just say yes or no?']},
+{t:'場面4　スタッフと打ち合わせる',d:'外国人スタッフから、患者さんの予約変更を相談されます。時間があれば取り組みます。',info:'来週木曜の午後は、2時が空いています。',who:'Emma、患者さんとの連絡を担当するスタッフ。親しみやすく、少し早口。',k:['用件を聞く','空いている時間を伝える','してほしいことを丁寧に頼む'],
+m:[['Hi. Do you have a minute?','応じて、用件を聞く','Sure. How can I help?'],['Alex wants to change his appointment.','希望の日を聞く','OK. What day would he like?'],['Next Thursday afternoon, if possible.','空いている時間を伝える','Let me check. Two o’clock is open.'],['Great. Should I tell him, or will you?','連絡を頼む','Could you email him, please?'],['Sure. Anything else?','もう一つ頼む','Yes. Please ask him to send his medical records.'],['No problem. I’ll do it today.','お礼を言う','Thank you. That’s a big help.']],
+e:'Alex can’t come on that day. He wants a new day.',x:['He also has a question about his medicine.','Who should I ask if you’re busy?']}];
+const W=[['How are you today?','文で返せるか'],['Could you tell me a little about yourself?','まとまった量を話せるか'],['What did you do over the New Year holidays?','過去形'],['What do you usually do at work?','現在形と仕事の語彙'],['When did you last speak English? How did it go?','過去の経験、困っている点'],['What do you want to be able to do in English in six months?','目標を聞く。答えは最後の相談で使う']];
+const R=[['伝わりやすさ',['単語が中心','短い文なら伝わる','だいたい伝わる','無理なく伝わる']],['聞き取りと応答',['日本語の助けが必要','ゆっくりなら応じられる','聞き返しながら続く','自然に応じられる']],['語彙と言い換え',['言葉が出にくい','基本の語で言える','言い換えを試みる','やさしく言い換えられる']],['文法',['語順から練習','時制や疑問文に誤り','誤りはあるが通じる','ほぼ正確']]];
+const PH=[[0,'会話'],[10,'診断 15問'],[25,'ロールプレイ'],[45,'共有と目標']];
+const KEY='trial-check-v1';
+let S={ans:Array(15).fill(null),ord:[],i:0,view:'start',code:'',rub:[0,0,0,0],note:'',fb:'',done:[],el:0,run:0};
+const fresh=()=>Q.map(()=>{const a=[0,1,2,3];for(let i=3;i;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const chk=d=>[...d].reduce((n,c,i)=>n+(+c+1)*(i+1),0)%10;
+const mk=()=>{const d=S.ans.map(a=>a??4).join('');return`TL-${d}-${chk(d)}`};
+const parse=t=>{const m=t.normalize('NFKC').replace(/\s/g,'').match(/TL-?([0-4]{15})-?(\d)/i);return m&&chk(m[1])==m[2]?[...m[1]].map(Number):null};
+const pts=a=>SEC.map((_,s)=>Q.filter((q,i)=>q.s==s&&a[i]===0).length);
+const copy=async(t,el,area)=>{try{await navigator.clipboard.writeText(t);el.textContent='コピーしました'}catch(e){if(area){area.select()}el.textContent='コピーできませんでした。選択してコピーしてください'}};
+const speak=(t,m=$('smsg'))=>{if(!window.speechSynthesis){m.textContent='この端末では音声が出ません。先生に読んでもらってください。';return}
+speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;const v=speechSynthesis.getVoices().find(v=>/^en[-_]US/i.test(v.lang));if(v)u.voice=v;
+let on=0;u.onstart=()=>{on=1;m.textContent='再生中'};u.onend=()=>m.textContent='';u.onerror=()=>{m.textContent='音声が出ないときは、先生に読んでもらってください。'};speechSynthesis.speak(u);setTimeout(()=>{if(!on&&m.isConnected)m.textContent='音声が出ないときは、先生に読んでもらってください。'},2500)};
+const view=v=>{S.view=v;for(const k of['start','quiz','result'])$(k).hidden=k!=v;if(v=='quiz')quiz();if(v=='result')result();save()};
+const quiz=()=>{const q=Q[S.i];$('qsec').textContent=SEC[q.s];$('qnum').textContent=`${S.i+1} / 15`;$('qbar').style.width=(S.i+1)/15*100+'%';
+$('qbody').innerHTML=`<h3>${q.j}</h3>`+(q.a?'<div class="row"><button class="go" id="play">音声を聞く</button><span id="smsg" role="status"></span></div>':q.e?`<p class="en" lang="en">${q.e}</p>`:'');
+if(q.a)$('play').onclick=()=>speak(q.a);
+$('qopts').innerHTML=[...S.ord[S.i],4].map(k=>`<button data-k="${k}" aria-pressed="${S.ans[S.i]===k}">${k==4?'わからない':q.o[k]}</button>`).join('');
+$('prev').disabled=!S.i;$('next').disabled=S.ans[S.i]==null;$('next').textContent=S.i==14?'結果を見る':'次へ'};
+$('qopts').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.ans[S.i]=+b.dataset.k;for(const x of $('qopts').children)x.setAttribute('aria-pressed',x==b);$('next').disabled=false;save()};
+const hush=()=>window.speechSynthesis?.cancel();
+$('prev').onclick=()=>{hush();S.i--;quiz();save()};
+$('next').onclick=()=>{hush();if(S.i==14)view('result');else{S.i++;quiz();save()}scrollTo(0,0)};
+const restart=()=>{S.ans=Array(15).fill(null);S.ord=fresh();S.i=0;view('quiz');scrollTo(0,0)};
+$('begin').onclick=restart;$('resume').onclick=()=>view('quiz');$('again').onclick=()=>{view('start');$('resume').hidden=true;scrollTo(0,0)};
+const review=a=>Q.map((q,i)=>`<div class="rev"><p class="mute">${i+1}. ${SEC[q.s]}</p><p lang="en"><b>${q.a||q.e||q.j}</b></p><p>${a[i]===0?`<span class="ok">正解</span>　${q.o[0]}`:`<span class="ng">${a[i]==4||a[i]==null?'わからない':'回答：'+q.o[a[i]]}</span><br>正解：${q.o[0]}`}</p><p>${q.x}</p></div>`).join('');
+const result=()=>{const p=pts(S.ans);$('sscore').innerHTML=SEC.map((s,i)=>`<div>${s}<strong>${p[i]} / 5</strong><div class="bar"><i style="width:${p[i]*20}%"></i></div></div>`).join('');$('code').textContent=mk();$('copied').textContent='';$('review').innerHTML=review(S.ans)};
+$('copycode').onclick=()=>copy(mk(),$('copied'));
+const info=c=>c.info?`<p class="info"><b>伝える情報</b>　${c.info}</p>`:'';
+$('cards').innerHTML=SC.map((c,i)=>`<div class="scene"><h3>${c.t}</h3><p>${c.d}</p>${info(c)}<b>やること</b><ul>${c.k.map(x=>`<li>${x}</li>`).join('')}</ul><details><summary>ヒント：会話の流れ</summary><ol>${c.m.map(x=>`<li>${x[1]}</li>`).join('')}</ol></details><details><summary>ヒント：使える英語</summary><ul lang="en">${c.m.map(x=>`<li>${x[2]}</li>`).join('')}</ul></details><details><summary>終わったら：会話の例を見て、もう一度</summary><p class="mute">相手のせりふを再生し、自分のせりふを声に出して返します。</p><p id="pm${i}" class="mute" role="status"></p>${c.m.map((x,k)=>`<div class="turn"><button data-p="${i}-${k}" aria-label="相手のせりふ${k+1}を再生">再生</button><div lang="en"><p>${x[0]}</p><p class="me">${x[2]}</p></div></div>`).join('')}</details></div>`).join('');
+$('cards').onclick=e=>{const b=e.target.closest('[data-p]');if(b){const[i,k]=b.dataset.p.split('-');speak(SC[i].m[k][0],$('pm'+i))}};
+// 先生用
+$('warm').innerHTML=W.map(w=>`<li><b lang="en">${w[0]}</b><small>${w[1]}</small></li>`).join('');
+$('scripts').innerHTML=Q.filter(q=>q.a).map(q=>`<li lang="en">${q.a}</li>`).join('');
+const tc=()=>{$('tcards').innerHTML=SC.map((c,i)=>`<details class="scene"${i?'':' open'}><summary>${c.t}</summary><p><b>先生の役</b>　${c.who}</p>${info(c)}<ol class="line">${c.m.map(x=>`<li><p class="en" lang="en">${x[0]}</p><p class="want">${x[1]}</p><p class="mute" lang="en">${x[2]}</p></li>`).join('')}</ol><p><b>通じないときの言い換え</b><br><span lang="en">${c.e}</span></p><p><b>余裕があるときの追加</b><br><span lang="en">${c.x.join('<br>')}</span></p><b>できたことを選ぶ</b>（フィードバックに入ります）<div class="row done">${c.k.map((x,k)=>`<button data-d="${i}-${k}" aria-pressed="${S.done.includes(i+'-'+k)}">${x}</button>`).join('')}</div></details>`).join('')};
+$('tcards').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=b.dataset.d,on=S.done.includes(d);S.done=on?S.done.filter(x=>x!=d):[...S.done,d];b.setAttribute('aria-pressed',!on);save()};
+const rub=()=>{$('rub').innerHTML=R.map((r,i)=>`<fieldset><legend>${r[0]}</legend><div class="lv">${r[1].map((d,k)=>`<button data-r="${i}" data-l="${k+1}" aria-pressed="${S.rub[i]==k+1}"><b>${k+1}</b>${d}</button>`).join('')}</div></fieldset>`).join('')};
+$('rub').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.r,l=+b.dataset.l;S.rub[i]=S.rub[i]==l?0:l;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',S.rub[i]==x.dataset.l);save()};
+const tres=()=>{const a=parse(S.code);$('tmsg').textContent=!S.code.trim()?'コードを貼り付けると、ここに結果が出ます。':a?'':'コードを読み取れません。TL- から最後の数字まで貼り付けてください。';
+$('tres').innerHTML=a?pts(a).map((p,i)=>`<div class="tb"><span>${SEC[i]}<span>${p} / 5</span></span><div class="bar"><i style="width:${p*20}%"></i></div></div>`).join('')+`<details><summary>1問ずつ見る</summary>${review(a)}</details>`:''};
+$('tcode').oninput=e=>{S.code=e.target.value;tres();save()};$('note').oninput=e=>{S.note=e.target.value;save()};$('fb').oninput=e=>{S.fb=e.target.value;save()};
+const FOC=['専門用語を、患者さんに伝わるやさしい英語に言い換える練習','疑問文と時制を、問診で使う文ごと覚える練習','短い患者さんの発言を聞き、要点を確認して返す練習'];
+$('make').onclick=()=>{const a=parse(S.code),r=S.rub;if(!a||r.includes(0)){$('fbmsg').textContent=!a?'先に結果コードを貼り付けてください。':'話す力の4項目をすべて選んでください。';return}
+if(S.fb.trim()&&!$('make').dataset.sure){$('make').dataset.sure=1;$('fbmsg').textContent='今の文は上書きされます。よければもう一度押してください。';return}
+delete $('make').dataset.sure;
+const p=pts(a),mx=Math.max(...p),mn=Math.min(...p),sum=r.reduce((x,y)=>x+y),band=sum<=7?0:sum<=11?1:2,br=Math.max(...r);
+const good=[];if(mx>=3)good.push(`・${SEC.filter((_,i)=>p[i]==mx).join('、')}（5問中${mx}問正解）`);if(br>=2)good.push(...R.filter((_,i)=>r[i]==br).slice(0,2).map(x=>`・${x[0]}：${x[1][br-1]}`));const dn=S.done.map(d=>d.split('-').map(Number)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(([i,k])=>`・ロールプレイで「${SC[i].k[k]}」ができた`);good.push(...dn);if(!good.length)good.push('・最後まで英語でのやり取りに取り組めたこと');
+const foc=mn==5?['・診断で確認した表現を、会話の中で使う練習']:p.map((v,i)=>v==mn?'・'+FOC[i]:0).filter(Boolean);
+const M=[['あいさつと基本の質問10個を、見ないで言える','症状の聞き取りを、メモを見ながら最後まで進められる','よくある質問に、短い文で答えられる'],['症状の聞き取りを、最後まで一人で進められる','来院の案内を、やさしい英語で説明できる','予想外の質問にも、聞き返しながら応じられる'],['よくある質問10個に、自分の言葉で答えられる','専門的な内容を、やさしい英語に言い換えられる','相談全体を、英語で一人で進められる']][band];
+S.fb=['【本日の結果】',`診断：${SEC.map((s,i)=>`${s} ${p[i]}/5`).join('、')}`,`話す力：${R.map((x,i)=>`${x[0]} ${r[i]}/4`).join('、')}`,'※短い診断と会話から見た目安です。','','【よかった点】',...good,'','【これから重点的に練習すること】',...foc,'','【マイルストーン（案）】',`1か月：${M[0]}`,`3か月：${M[1]}`,`6か月：${M[2]}`,'','【次回までの課題（案）】','・ロールプレイ場面1の「会話の例」を再生し、毎日5分、声に出して返す','・患者さんによく聞かれることを3つ、日本語で書き出す（個人情報は書かない）'].join('\n');
+$('fb').value=S.fb;$('fbmsg').textContent='作成しました。メモの内容は入っていないので、必要な点を足してください。';save()};
+$('copyfb').onclick=()=>copy($('fb').value,$('fbmsg'),$('fb'));
+$('clear').onclick=()=>{const b=$('clear');if(!b.dataset.sure){b.dataset.sure=1;$('clrmsg').textContent='すべて消えます。よければもう一度押してください。';return}delete b.dataset.sure;S={ans:Array(15).fill(null),ord:fresh(),i:0,view:'start',code:'',rub:[0,0,0,0],note:'',fb:'',done:[],el:0,run:0};paint();save();$('clrmsg').textContent='消去しました。'};
+const tick=()=>{const s=Math.floor((S.el+(S.run?Date.now()-S.run:0))/1000),m=s/60;$('clock').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;$('tgo').textContent=S.run?'一時停止':s?'再開':'開始';
+const n=PH.findLastIndex(p=>m>=p[0]);[...$('phase').children].forEach((d,i)=>d.classList.toggle('on',i==n))};
+$('phase').innerHTML=PH.map((p,i)=>`<div>${p[0]}〜${PH[i+1]?.[0]??60}分<br>${p[1]}</div>`).join('');
+$('tgo').onclick=()=>{if(S.run){S.el+=Date.now()-S.run;S.run=0}else S.run=Date.now();tick();save()};$('treset').onclick=()=>{S.el=0;S.run=0;tick();save()};setInterval(tick,500);
+const route=()=>{const t=false;$('teacher').hidden=!t;$('student').hidden=t;hush();scrollTo(0,0)};addEventListener('hashchange',route);
+const paint=()=>{$('tcode').value=S.code;$('note').value=S.note;$('fb').value=S.fb;tres();rub();tc();tick();$('resume').hidden=!S.ans.some(a=>a!=null);view(S.view)};
+const boot=d=>{let o=d&&d.ans?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(o&&o.ans?.length==15&&o.ord?.length==15)S={...S,...o};else S.ord=fresh();paint();route()};
+const H=window.claude?.hot;H?.snapshot?.(()=>S);H?.ready?H.ready(boot):boot(H?.data);
+}
+</script></body></html>
